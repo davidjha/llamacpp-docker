@@ -1,0 +1,26 @@
+services:
+  rocm-llamacpp:
+    build:
+      context: .
+      dockerfile: Dockerfile 
+    image: rocm/dev-ubuntu-24.04:latest
+    container_name: rocm-ubuntu-24.04 
+    stdin_open: true
+    tty: true
+    cap_add:
+      - SYS_PTRACE
+    security_opt:
+      - seccomp=unconfined
+    devices:
+      - /dev/kfd
+      - /dev/dri
+    group_add:
+      - video
+    ipc: host
+    shm_size: "8g"
+    ports:
+      - "8033:8033"
+    volumes:
+      - ./rungpt.sh:/opt/rungpt.sh
+      - models/gguf/:/models/gguf
+    entrypoint: ["/opt/rungpt.sh"]

@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile 
-    image: rocm/dev-ubuntu-24.04:latest
+    image: rocm/dev-ubuntu-24.04:7.2.4-complete
     container_name: rocm-ubuntu-24.04 
     stdin_open: true
     tty: true
@@ -22,5 +22,6 @@ services:
       - "8033:8033"
     volumes:
       - ./rungpt.sh:/opt/rungpt.sh
-      - models/gguf/:/models/gguf
+      - ./presets.ini:/opt/presets.ini
+      - /mnt/share/AI/models:/models/
     entrypoint: ["/opt/rungpt.sh"]

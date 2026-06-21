@@ -1,10 +1,10 @@
-FROM rocm/dev-ubuntu-24.04:7.1-complete
+FROM rocm/dev-ubuntu-24.04:7.2.4-complete
 
 ENV GPU_TARGET="gfx1201"
 
 # Install build dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    git cmake build-essential libcurl4-openssl-dev && \
+    git cmake build-essential libcurl4-openssl-dev nodejs npm && \
     rm -rf /var/lib/apt/lists/*
 
 # Copy llama.cpp src
